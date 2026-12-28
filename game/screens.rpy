@@ -560,6 +560,20 @@ screen file_slots(allow_saving=False):
                     Show("success_dialog", config.intra_transition, _("Progress successfully saved."))
                 ]
 
+        if not renpy.emscripten and not renpy.ios and (main_menu or allow_saving):
+            textbutton _("Open save folder"):
+                xalign 0.5
+                yoffset 4
+                style "save_button"
+                action Function(open_saves_folder)
+
+            if renpy.android:
+                text _("In the file manager, tap \"KSRE app files\" to copy saves in or out or the whole saves folder.\nNew saves appear here after a restart."):
+                    xalign 0.5
+                    yoffset 4
+                    size 22
+                    color "#00000099"
+
         textbutton _("Return"):
             yoffset 5
             style "return_button"
