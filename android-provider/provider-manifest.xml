@@ -1,0 +1,27 @@
+<!-- Merge into the app manifest's <application> element.
+     Configure the exposed folder purely via meta-data here:
+       TITLE / SUMMARY  root label shown in the system picker
+       ROOT_ID          root identifier (default "app_files")
+       SUBDIR           subdir of the external files dir to expose
+                        (omit/empty = the external files dir itself)
+     Authority must match the "<applicationId>.documents" convention
+     used by FolderDocumentsProvider. -->
+<provider
+    android:name="org.renpy.android.FolderDocumentsProvider"
+    android:authorities="${applicationId}.documents"
+    android:exported="true"
+    android:grantUriPermissions="true"
+    android:permission="android.permission.MANAGE_DOCUMENTS">
+    <intent-filter>
+        <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+    </intent-filter>
+    <meta-data
+        android:name="org.renpy.android.FOLDER_PROVIDER_TITLE"
+        android:value="KSRE app files" />
+    <meta-data
+        android:name="org.renpy.android.FOLDER_PROVIDER_SUMMARY"
+        android:value="Katawa Shoujo: Re-Engineered save files and data" />
+    <meta-data
+        android:name="org.renpy.android.FOLDER_PROVIDER_ROOT_ID"
+        android:value="ksre_saves" />
+</provider>
