@@ -22,3 +22,14 @@
 [renutil]
   version = "RENPY_VERSION" # the Ren'Py version to use (required)
   update_pickle = true
+
+[options]
+  task_dir = "renconstruct/tasks" # custom tasks (documents_provider.py)
+
+[tasks.documents_provider]
+  type = "custom"
+  name = "documents_provider"
+  enabled = true
+  priorities = { pre_build = 10 } # forward: keys later written by keystore task are unaffected,
+                                   # our source/manifest patches must land before android build configure
+  on_builds = ["android_apk"]
